@@ -39,6 +39,7 @@
     { id: 'slides', title: 'Google Slides' },
     { id: 'drive', title: 'Google Drive' },
     { id: 'calendar', title: 'Google Calendar' },
+    { id: 'gemini', title: 'Google Gemini' },
     { id: 'forms', title: 'Google Forms' },
     { id: 'more', title: 'Keep, Chat, Meet & Classroom' },
     { id: 'maps', title: 'Google Maps' },
@@ -327,6 +328,24 @@
       ],
       labels: [/^try gemini\b/i, /^get a google ai plan\b/i],
     },
+    {
+      id: 'upgradeButton',
+      apps: ['gmail', ...EDITORS, 'drive', 'calendar', 'gemini'],
+      title: '"Upgrade" subscription button',
+      selectors: [
+        // Workspace editor, Drive, Gmail and Calendar promotion containers.
+        '#workspace-onegoogle-pep-container',
+        '[data-rp-onramp-input="947"]',
+        '[data-pep-id="global-pep-gmail"]:has(> [data-action-behavior*="utm_campaign=upgrade_ogb"])',
+        '[data-pep-id="global-pep-gmail"]:has(> [data-action-behavior*="Upgrade for premium features"])',
+        '.nn5oJc:has([data-action-behavior*="utm_campaign=upgrade_ogb"])',
+        // Google Gemini plan upsells.
+        'g1-dynamic-upsell-button',
+        '.adv-upsell',
+        '[data-test-id="desktop-upgrade-tier2-button"]',
+        '[data-test-id="bard-g1-dynamic-upsell-menu-button"]',
+      ],
+    },
 
     // ── Maps, YouTube, Photos ───────────────────────────────────────────
     {
@@ -494,6 +513,7 @@
     if (h === 'mail.google.com') return 'gmail';
     if (h === 'drive.google.com') return 'drive';
     if (h === 'calendar.google.com') return 'calendar';
+    if (h === 'gemini.google.com') return 'gemini';
     if (h === 'keep.google.com' || h === 'chat.google.com' || h === 'meet.google.com') return 'more';
     if (h !== 'docs.google.com') return null;
     if (u.pathname.startsWith('/document')) return 'docs';

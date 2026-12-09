@@ -39,6 +39,8 @@ const SHEET = 'https://docs.google.com/spreadsheets/d/abc/edit';
 const SLIDES = 'https://docs.google.com/presentation/d/abc/edit';
 const DRIVE = 'https://drive.google.com/drive/my-drive';
 const GMAIL = 'https://mail.google.com/mail/u/0/#inbox';
+const CALENDAR = 'https://calendar.google.com/calendar/r';
+const GEMINI = 'https://gemini.google.com/app';
 const SEARCH = 'https://www.google.com/search?q=how+do+volcanoes+form';
 
 test('detectApp maps every supported URL', () => {
@@ -50,7 +52,8 @@ test('detectApp maps every supported URL', () => {
   assert.equal(Core.detectApp(SEARCH), 'search');
   assert.equal(Core.detectApp('https://www.google.co.uk/search?q=x'), 'search');
   assert.equal(Core.detectApp('https://www.google.com.au/'), 'search');
-  assert.equal(Core.detectApp('https://calendar.google.com/calendar/r'), 'calendar');
+  assert.equal(Core.detectApp(CALENDAR), 'calendar');
+  assert.equal(Core.detectApp(GEMINI), 'gemini');
   assert.equal(Core.detectApp('https://keep.google.com/'), 'more');
   assert.equal(Core.detectApp('https://docs.google.com/forms/d/x/edit'), 'forms');
   assert.equal(Core.detectApp('https://www.youtube.com/watch?v=x'), 'youtube');
@@ -204,6 +207,37 @@ test('Gmail: hides Help me write and Summarize this email, not email rows', () =
   assert.ok(!hidden('.send'));
   assert.ok(!hidden('.row-link'), 'email list is user content');
   assert.ok(!hidden('.body-link'), 'email body is user content');
+});
+
+test('Upgrade: hides subscription prompts on supported sites and honors its own switch', () => {
+  // Editors, Drive and Gmail fixtures use promotion markers from easylist/easylist#24124.
+  const editorPromo = '<div id="workspace-onegoogle-pep-container"><button id="upgrade">Upgrade</button></div>';
+  const layouts = [
+    [DOC, editorPromo],
+    [SHEET, editorPromo],
+    [SLIDES, editorPromo],
+    [DRIVE, '<div data-rp-onramp-input="947"><button id="upgrade" aria-label="Upgrade"></button></div>'],
+    [GMAIL, '<div data-pep-id="global-pep-gmail"><span data-action-behavior="Upgrade for premium features"><button id="upgrade">Upgrade</button></span></div>'],
+    [GMAIL, '<div data-pep-id="global-pep-gmail"><span data-action-behavior="?utm_campaign=upgrade_ogb"><button id="upgrade">Mettre à niveau</button></span></div>'],
+    [CALENDAR, '<div class="nn5oJc"><span data-action-behavior="?utm_campaign=upgrade_ogb"><button id="upgrade">Upgrade</button></span></div>'],
+    [GEMINI, '<g1-dynamic-upsell-button><button id="upgrade">Upgrade to Google AI Ultra</button></g1-dynamic-upsell-button>'],
+    [GEMINI, '<button id="upgrade" data-test-id="bard-g1-dynamic-upsell-menu-button">Upgrade</button>'],
+    [GEMINI, '<a id="upgrade" data-test-id="desktop-upgrade-tier2-button" href="/upgrade">Upgrade</a>'],
+    [GEMINI, '<div class="adv-upsell"><button id="upgrade">Upgrade</button></div>'],
+  ];
+  for (const [url, promo] of layouts) {
+    const { engine, hidden, window } = setup(url, '<header>' + promo + '<button id="account">Account</button></header>' +
+      '<main><a id="content-link" href="/upgrade">Upgrade</a></main>');
+    assert.ok(hidden('#upgrade'), url);
+    assert.ok(!hidden('#account'), url);
+    assert.ok(!hidden('#content-link'), url);
+    assert.ok(engine.status().hidden.includes('upgradeButton'), url);
+
+    engine.update({ features: { upgradeButton: false } });
+    assert.ok(!hidden('#upgrade'), url);
+    assert.ok(!engine.status().hidden.includes('upgradeButton'), url);
+    window.close();
+  }
 });
 
 test('Search: hides AI Overview (selector) and the AI Mode tab, keeps results', () => {

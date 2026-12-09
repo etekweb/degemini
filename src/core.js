@@ -81,6 +81,7 @@
     if (h === 'mail.google.com') return 'gmail';
     if (h === 'drive.google.com') return 'drive';
     if (h === 'calendar.google.com') return 'calendar';
+    if (h === 'gemini.google.com') return 'gemini';
     if (h === 'keep.google.com' || h === 'chat.google.com' || h === 'meet.google.com') return 'more';
     if (h !== 'docs.google.com') return null;
     if (u.pathname.startsWith('/document')) return 'docs';

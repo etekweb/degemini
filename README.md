@@ -34,6 +34,7 @@ A free, open-source extension for **Chrome and Firefox** that hides Gemini butto
 | **Google Drive** | “Ask Gemini” · “Catch me up” · “Suggest file names/moves” · “Help me organize” · AI Overview search · Gemini in the PDF viewer · Audio Overview |
 | **Calendar, Keep, Chat, Meet, Classroom** | “Ask Gemini” button and Gemini side panel · Chat’s “Summarize with Gemini” · Classroom’s Gemini tab |
 | **Everywhere** | “Try Gemini” callouts · Gemini upsell banners · the Gemini tile in the Google app launcher · “Get a Google AI plan” in the account menu |
+| **Gmail, Docs, Sheets, Slides, Drive, Calendar, Gemini** | “Upgrade” subscription button |
 | **Google Forms** | “Help me create a form” · Gemini side panel |
 | **Google Maps** | “Ask Maps” button and the “Make plans with Ask Maps” card |
 | **YouTube** | The Gemini “Ask” button and chat panel · “Ask questions” and the AI summary in descriptions · “Ask about this video” · “Ask YouTube” search and chip · live-chat summaries |

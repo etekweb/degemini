@@ -18,7 +18,7 @@ DeGemini makes no network requests. It has no servers, analytics, telemetry, cra
 
 ## Page access
 
-DeGemini runs on Google Search (all Google country domains), Gmail, Google Docs, Sheets, Slides, Forms, Drive, Calendar, Keep, Chat, Meet, Maps, Photos and YouTube so it can hide AI features there. It reads only the labels and attributes of the page's own buttons, menus and panels to decide what to hide, and it deliberately skips document, spreadsheet, slide, file-list, email and search-result content.
+DeGemini runs on Google Search (all Google country domains), Gmail, Google Docs, Sheets, Slides, Forms, Drive, Calendar, Keep, Chat, Meet, Maps, Photos and YouTube to hide AI features and subscription promotions. It also runs on gemini.google.com to hide the Upgrade button. It reads only the labels and attributes of the page's own buttons, menus and panels to decide what to hide, and it deliberately skips document, spreadsheet, slide, file-list, email and search-result content.
 
 ## Permissions
 
