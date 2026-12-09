@@ -190,6 +190,51 @@ test('Drive: hides Ask Gemini chip but never a folder named "Gemini Gems"', () =
   assert.ok(!hidden('.folder'), 'user files must never be hidden');
 });
 
+test('Drive: hides the Gemini popup and selected-file Gemini actions while keeping file controls', () => {
+  const { engine, hidden } = setup(DRIVE, `
+    <div class="appsElementsSidekickBarkickRoot">
+      <div role="textbox" contenteditable="true" aria-label="Ask Gemini"></div>
+      <button aria-label="Send"></button>
+    </div>
+    <div role="toolbar" class="file-actions">
+      <button class="move" aria-label="Move"></button>
+      <div class="iQnZTe SMHH7"><button>Ask Gemini</button><button>Catch me up</button></div>
+    </div>
+    <div role="status" class="drive-notice">Upload complete</div>`);
+
+  assert.ok(hidden('.appsElementsSidekickBarkickRoot'));
+  assert.ok(hidden('.iQnZTe.SMHH7'));
+  assert.ok(!hidden('.file-actions'));
+  assert.ok(!hidden('.move'));
+  assert.ok(!hidden('.drive-notice'));
+  assert.ok(engine.status().hidden.includes('promptBar'));
+  assert.ok(engine.status().hidden.includes('driveAi'));
+});
+
+test('Drive: hides the entire floating Ask Gemini composer in the Drive layout', () => {
+  const { engine, hidden } = setup(DRIVE, `
+    <div role="main">
+      <div role="grid"><div role="row">Example file</div></div>
+      <div class="J6YAyd" jscontroller="fFpKod" jsname="NfmUmf">
+        <c-wiz class="eZqYN KsAm0c rdLrVb" jscontroller="aNQLzb">
+          <div class="z30iIb" jsname="ZyWged">
+            <span><span><button aria-label="Expand Ask Gemini prompt bar"></button></span></span>
+            <div role="textbox" contenteditable="true" aria-label="Ask Gemini"></div>
+          </div>
+        </c-wiz>
+      </div>
+      <c-wiz class="other-widget"><button>New folder</button></c-wiz>
+    </div>`);
+
+  assert.ok(hidden('c-wiz[jscontroller="aNQLzb"]'));
+  assert.ok(!hidden('[role="grid"]'));
+  assert.ok(!hidden('.other-widget'));
+  assert.ok(engine.status().hidden.includes('promptBar'));
+
+  engine.update(Rules.withDefaults({ features: { promptBar: false } }));
+  assert.ok(!hidden('c-wiz[jscontroller="aNQLzb"]'));
+});
+
 test('Gmail: hides Help me write and Summarize this email, not email rows', () => {
   const { hidden } = setup(GMAIL, `
     <div role="dialog" class="compose">

@@ -162,12 +162,14 @@
     },
     {
       id: 'promptBar',
-      apps: EDITORS,
-      title: '"Write with Gemini" prompt bar at the bottom of the page',
+      apps: [...EDITORS, 'drive'],
+      title: 'Gemini prompt bar at the bottom of the page',
       selectors: [
         '.kixWizBarkickWrapper',
         '.kixWizBarkickContainer',
         '[class*="appsElementsSidekickBarkick"]',
+        // Drive's floating Ask Gemini composer (collapsed and expanded).
+        '[jsname="NfmUmf"] > c-wiz[jscontroller="aNQLzb"]',
       ],
       labels: [
         /^write with gemini\b/i,
@@ -227,9 +229,11 @@
     {
       id: 'driveAi',
       apps: ['drive'],
-      title: '"Catch me up", "Suggest file names", "Summarize" and AI Overview search',
+      title: 'Gemini file actions, "Help me organize" and AI Overview search',
       selectors: [
         'button[aria-label="AI Overview search"]',
+        // [stevo] Gemini actions within the selected-file toolbar
+        '.iQnZTe.SMHH7',
         // [stevo] AI Overview search icon/results, Help me organize, audio overview
         '.p5rLxe.HBDJjb',
         '[data-test-id="help-me-organize-chip-container"]',
