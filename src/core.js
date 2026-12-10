@@ -166,7 +166,12 @@
 
   function activeRules(settings, app) {
     if (!appEnabled(settings, app)) return [];
-    return Rules.RULES.filter((r) => r.apps.includes(app) && settings.features[r.id] !== false);
+    return Rules.RULES
+      .filter((r) => r.apps.includes(app) && settings.features[r.id] !== false)
+      .map((rule) => {
+        const appSelectors = rule.selectorsByApp?.[app];
+        return appSelectors ? { ...rule, selectors: [...(rule.selectors || []), ...appSelectors] } : rule;
+      });
   }
 
   function escapeRegExp(s) {
