@@ -10,6 +10,7 @@
  *   apps       which Google apps it applies to (see APPS below)
  *   title      shown in the options page
  *   selectors  CSS selectors hidden with `display: none` (instant, no flicker)
+ *   selectorsByApp  extra CSS selectors keyed by app id
  *   labels     regexes tested against a button / menu item / tab label, for
  *              UI whose class names are obfuscated. Anchored at the start so
  *              they never match arbitrary text.
@@ -345,6 +346,9 @@
         '[data-test-id="desktop-upgrade-tier2-button"]',
         '[data-test-id="bard-g1-dynamic-upsell-menu-button"]',
       ],
+      selectorsByApp: {
+        drive: ['.Iu19ad-OkO9ve-yp5uJf-j'],
+      },
     },
 
     // ── Maps, YouTube, Photos ───────────────────────────────────────────
@@ -598,7 +602,12 @@
 
   function activeRules(settings, app) {
     if (!appEnabled(settings, app)) return [];
-    return Rules.RULES.filter((r) => r.apps.includes(app) && settings.features[r.id] !== false);
+    return Rules.RULES
+      .filter((r) => r.apps.includes(app) && settings.features[r.id] !== false)
+      .map((rule) => {
+        const appSelectors = rule.selectorsByApp?.[app];
+        return appSelectors ? { ...rule, selectors: [...(rule.selectors || []), ...appSelectors] } : rule;
+      });
   }
 
   function escapeRegExp(s) {

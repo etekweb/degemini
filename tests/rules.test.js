@@ -31,7 +31,7 @@ test('rule ids are unique and apps are known', () => {
 
 test('every selector is valid CSS', () => {
   for (const r of RULES) {
-    for (const s of [...(r.selectors || []), ...(r.close || [])]) {
+    for (const s of [...(r.selectors || []), ...Object.values(r.selectorsByApp || {}).flat(), ...(r.close || [])]) {
       assert.doesNotThrow(() => document.querySelector(s), `${r.id}: bad selector ${s}`);
     }
   }

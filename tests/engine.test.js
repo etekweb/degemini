@@ -240,6 +240,21 @@ test('Upgrade: hides subscription prompts on supported sites and honors its own 
   }
 });
 
+test('Upgrade: hides the outer wrapper only on Drive', () => {
+  const markup = '<header><div id="wrapper" class="Iu19ad-OkO9ve-yp5uJf-j"></div><button id="account">Account</button></header>';
+  const drive = setup(DRIVE, markup);
+  const gmail = setup(GMAIL, markup);
+  assert.ok(drive.hidden('#wrapper'));
+  assert.ok(drive.engine.status().hidden.includes('upgradeButton'));
+  assert.ok(!drive.hidden('#account'));
+  assert.ok(!gmail.hidden('#wrapper'));
+
+  drive.engine.update({ features: { upgradeButton: false } });
+  assert.ok(!drive.hidden('#wrapper'));
+  drive.window.close();
+  gmail.window.close();
+});
+
 test('Search: hides AI Overview (selector) and the AI Mode tab, keeps results', () => {
   const { hidden } = setup(SEARCH, `
     <div class="tabs"><span class="tab"><a href="/search?q=x&udm=50" class="aimode">AI Mode</a></span>
